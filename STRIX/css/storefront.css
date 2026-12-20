@@ -2,6 +2,10 @@ body.storefront {
   background: var(--color-white);
 }
 
+#our-approach {
+  scroll-margin-top: calc(var(--header-height) + var(--space-4));
+}
+
 .section--flush {
   padding-top: 0;
 }
