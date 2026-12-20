@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="../../assets/icons/Logo.svg">
+  <title>Inventory — STRIX admin</title>
+  <link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../css/base.css"><link rel="stylesheet" href="../../css/storefront.css"><link rel="stylesheet" href="../../css/admin.css?v=6">
+</head>
+<body class="admin-body admin-login-page">
+  <header class="admin-header"><div class="container header-inner">
+    <div class="admin-brand"><a class="wordmark" href="../../index.html">STRIX</a><span class="admin-label">Store admin</span></div>
+    <nav class="admin-nav" aria-label="Admin navigation"><a href="index.html">Overview</a><a href="inventory.html" aria-current="page">Inventory</a><a href="orders.html">Orders</a><button type="button" data-admin-logout>Sign out</button></nav>
+  </div></header>
+  <main>
+    <section class="login-wrap" id="admin-login"><div class="admin-login-card">
+      <h1>Welcome back.</h1><p>Sign in to manage paddles and demo orders.</p>
+      <form class="admin-login-form" id="admin-login-form"><label for="admin-email"><span class="admin-visually-hidden">Email address</span><input class="field" id="admin-email" type="email" autocomplete="username" placeholder="Email address*" required></label><label for="admin-password"><span class="admin-visually-hidden">Password</span><input class="field" id="admin-password" type="password" autocomplete="current-password" placeholder="Password*" required></label><p class="admin-error" id="admin-error" role="alert"></p><button class="button button--full" type="submit">Sign in</button></form>
+      <p class="login-hint">Demo account: admin@strix.local &nbsp;·&nbsp; Password: strix23<br>This local-only demo sign-in is not for production use.</p>
+    </div></section>
+    <div id="admin-app" hidden><div class="container admin-main">
+      <div class="admin-title"><div><p class="eyebrow">Keep the shelves ready</p><h1>Inventory.</h1><p>Add products, update quantities, and keep the shop current.</p></div><a class="button button--outline" href="../shop.html">View storefront ↗</a></div>
+      <section class="admin-panel" style="margin-bottom:1.5rem"><div class="admin-panel__heading"><h2>Add a product</h2></div>
+        <form class="inventory-form" id="add-product-form">
+          <label>Product name<input class="field" name="name" required maxlength="60" placeholder="e.g. STRIX Rally"></label>
+          <label>Category<select class="select-field" name="category"><option>Control</option><option>Power</option><option>All-Court</option><option>Accessories</option></select></label>
+          <label>Price (PHP ₱)<input class="field" name="price" type="number" min="1" max="9999999" step="1" required></label>
+          <label>Starting stock<input class="field" name="stock" type="number" min="0" max="9999" value="10" required></label>
+          <label class="inventory-image-field">Product image (optional)<input class="field inventory-file-input" name="image" type="file" accept="image/jpeg,image/png,image/webp"><span class="inventory-file-hint">JPG, PNG or WebP, up to 10 MB.</span></label>
+          <div class="inventory-submit-cell"><button class="button inventory-submit" type="submit">Add product</button></div>
+        </form>
+      </section>
+      <section class="admin-panel inventory-panel" aria-labelledby="inventory-heading">
+        <div class="admin-panel__heading"><h2 id="inventory-heading">Product inventory</h2><span id="inventory-result-count" aria-live="polite">0 products</span></div>
+        <div class="inventory-toolbar" role="search" aria-label="Search and filter inventory">
+          <label class="search-control inventory-search-control">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+            <span class="visually-hidden">Search inventory</span>
+            <input class="field search-field" id="inventory-search" type="search" placeholder="Search inventory">
+          </label>
+          <label>
+            <span class="visually-hidden">Filter by category</span>
+            <select class="select-field" id="inventory-category">
+              <option value="all">All categories</option>
+              <option value="Control">Control</option>
+              <option value="Power">Power</option>
+              <option value="All-Court">All-court</option>
+              <option value="Accessories">Accessories</option>
+            </select>
+          </label>
+          <label>
+            <span class="visually-hidden">Sort by price</span>
+            <select class="select-field" id="inventory-price">
+              <option value="featured">Price: featured</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+            </select>
+          </label>
+        </div>
+        <div class="admin-inventory-list" id="inventory-content"></div>
+      </section>
+    </div></div>
+  </main>
+  <dialog class="admin-confirm-dialog" id="inventory-remove-dialog" aria-labelledby="inventory-remove-title" aria-describedby="inventory-remove-description">
+    <h2 id="inventory-remove-title">Remove product?</h2>
+    <p id="inventory-remove-description"></p>
+    <div class="admin-confirm-dialog__actions">
+      <button class="button button--outline" type="button" data-cancel-remove autofocus>Cancel</button>
+      <button class="button admin-confirm-dialog__remove" type="button" data-confirm-remove>Remove product</button>
+    </div>
+  </dialog>
+  <footer class="admin-footer">STRIX local demo storefront · <span data-year></span></footer>
+  <div class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="../../js/core/state.js"></script><script src="../../js/ui/toast.js"></script><script src="../../js/admin/auth.js?v=3"></script><script src="../../js/admin/inventory.js?v=3"></script>
+</body>
+</html>

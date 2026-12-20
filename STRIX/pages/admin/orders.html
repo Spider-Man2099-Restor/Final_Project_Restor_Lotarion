@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="../../assets/icons/Logo.svg">
+  <title>Orders — STRIX admin</title>
+  <link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../css/base.css"><link rel="stylesheet" href="../../css/storefront.css"><link rel="stylesheet" href="../../css/admin.css?v=5">
+</head>
+<body class="admin-body admin-login-page">
+  <header class="admin-header"><div class="container header-inner">
+    <div class="admin-brand"><a class="wordmark" href="../../index.html">STRIX</a><span class="admin-label">Store admin</span></div>
+    <nav class="admin-nav" aria-label="Admin navigation"><a href="index.html">Overview</a><a href="inventory.html">Inventory</a><a href="orders.html" aria-current="page">Orders</a><button type="button" data-admin-logout>Sign out</button></nav>
+  </div></header>
+  <main>
+    <section class="login-wrap" id="admin-login"><div class="admin-login-card">
+      <h1>Welcome back.</h1><p>Sign in to manage paddles and demo orders.</p>
+      <form class="admin-login-form" id="admin-login-form"><label for="admin-email"><span class="admin-visually-hidden">Email address</span><input class="field" id="admin-email" type="email" autocomplete="username" placeholder="Email address*" required></label><label for="admin-password"><span class="admin-visually-hidden">Password</span><input class="field" id="admin-password" type="password" autocomplete="current-password" placeholder="Password*" required></label><p class="admin-error" id="admin-error" role="alert"></p><button class="button button--full" type="submit">Sign in</button></form>
+      <p class="login-hint">Demo account: admin@strix.local &nbsp;·&nbsp; Password: strix23<br>This local-only demo sign-in is not for production use.</p>
+    </div></section>
+    <div id="admin-app" hidden><div class="container admin-main">
+      <div class="admin-title"><div><p class="eyebrow">Stay on top of it</p><h1>Orders.</h1><p>Review demo orders and update their status.</p></div><a class="button button--outline" href="../shop.html">View storefront ↗</a></div>
+      <div id="orders-content"></div>
+    </div></div>
+  </main>
+  <footer class="admin-footer">STRIX local demo storefront · <span data-year></span></footer>
+  <div class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="../../js/core/state.js"></script><script src="../../js/ui/toast.js"></script><script src="../../js/admin/auth.js?v=3"></script><script src="../../js/admin/orders.js?v=2"></script>
+</body>
+</html>

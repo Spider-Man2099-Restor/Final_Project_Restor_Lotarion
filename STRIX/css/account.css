@@ -1,0 +1,169 @@
+.account-page {
+  min-height: 100vh;
+  background: var(--color-white);
+}
+
+.account-top {
+  display: flex;
+  width: min(100% - (var(--page-gutter) * 2), 29rem);
+  align-items: center;
+  justify-content: space-between;
+  margin: var(--space-6) auto var(--space-8);
+}
+
+.account-top .wordmark {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.account-back-link {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  text-decoration: none;
+}
+
+.account-shell {
+  width: min(100% - (var(--page-gutter) * 2), 29rem);
+  margin: 0 auto var(--space-16);
+}
+
+.account-shell h1 {
+  max-width: 16ch;
+  margin-bottom: var(--space-3);
+  font-family: var(--font-sans);
+  font-size: clamp(1.75rem, 4vw, 1.9rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.account-intro {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.account-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block: 1.75rem 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.account-tab {
+  min-height: 2.75rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.account-tab[aria-selected="true"] {
+  border-bottom-color: var(--color-black);
+  color: var(--color-black);
+}
+
+.account-form {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.account-form label {
+  min-width: 0;
+}
+
+.account-page .account-form .field {
+  min-height: 3.5rem;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--color-text-muted);
+  border-radius: 0.5rem;
+  background: var(--color-white);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.account-page .account-form .field::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.account-page .account-form .field:focus-visible {
+  border-color: var(--color-black);
+  outline: 2px solid var(--color-black);
+  outline-offset: 2px;
+}
+
+.account-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.account-name-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.125rem;
+}
+
+.account-consents {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.account-checkbox {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.account-checkbox input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.125rem 0 0;
+  accent-color: var(--color-black);
+}
+
+.account-submit {
+  width: auto;
+  min-width: 10rem;
+  min-height: 3rem;
+  justify-self: end;
+  margin-top: 0.5rem;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.account-demo-note {
+  margin-top: var(--space-6);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  text-align: center;
+}
+
+.account-message {
+  min-height: 1.5rem;
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+@media (max-width: 24rem) {
+  .account-name-fields {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,141 @@
+.storefront .button,
+.storefront .icon-link,
+.storefront .main-nav a,
+.storefront .footer-column a,
+.storefront .product-card__image,
+.storefront .product-image-placeholder,
+.storefront .product-artwork {
+  transition: transform var(--duration-fast) var(--ease-out), opacity var(--duration-fast) var(--ease-out);
+}
+
+.storefront .button:hover {
+  transform: translateY(-1px);
+}
+
+.storefront .button:active {
+  transform: scale(0.98);
+}
+
+.storefront .main-nav a,
+.storefront .footer-column a {
+  position: relative;
+}
+
+.storefront .main-nav a::after,
+.storefront .footer-column a::after {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--color-black);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 280ms var(--ease-out);
+}
+
+.storefront .main-nav a::after {
+  bottom: 0.2rem;
+}
+
+.storefront .footer-column a::after {
+  bottom: -0.2rem;
+}
+
+.storefront .main-nav a:hover,
+.storefront .main-nav a:focus-visible,
+.storefront .main-nav a[aria-current="page"],
+.storefront .footer-column a:hover,
+.storefront .footer-column a:focus-visible {
+  text-decoration: none;
+}
+
+.storefront .main-nav a:hover::after,
+.storefront .main-nav a:focus-visible::after,
+.storefront .main-nav a[aria-current="page"]::after,
+.storefront .footer-column a:hover::after,
+.storefront .footer-column a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.home-page.has-scroll-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(2rem);
+  transition: opacity 1s var(--ease-out), transform 1s var(--ease-out);
+}
+
+.home-page.has-scroll-reveal [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.home-page.has-scroll-reveal [data-reveal].is-initial {
+  animation: home-reveal 1s var(--ease-out) both;
+}
+
+@keyframes home-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.home-page.has-scroll-reveal #home-products [data-reveal]:nth-child(2) {
+  transition-delay: 120ms;
+}
+
+.home-page.has-scroll-reveal #home-products [data-reveal]:nth-child(3) {
+  transition-delay: 240ms;
+}
+
+.home-page.has-scroll-reveal #home-products [data-reveal]:nth-child(4) {
+  transition-delay: 360ms;
+}
+
+.storefront .product-card__image:hover .product-image-placeholder {
+  transform: scale(1.015);
+}
+
+.storefront .product-card__image:hover .product-artwork {
+  transform: scale(1.015);
+}
+
+.storefront .icon-link:hover {
+  transform: scale(1.06);
+}
+
+.storefront :focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .storefront .button,
+  .storefront .icon-link,
+  .storefront .main-nav a,
+  .storefront .footer-column a,
+  .storefront .product-card__image,
+  .storefront .product-image-placeholder,
+  .storefront .product-artwork,
+  .storefront .favorite-toggle,
+  .storefront .main-nav a::after,
+  .storefront .footer-column a::after,
+  .home-page.has-scroll-reveal [data-reveal] {
+    transition: none;
+  }
+
+  .storefront .favorite-toggle:hover {
+    transform: none;
+  }
+
+  .home-page.has-scroll-reveal [data-reveal] {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}

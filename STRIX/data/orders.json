@@ -1,0 +1,100 @@
+[
+    {
+        "id": "SX-98E1F692",
+        "name": "Joshua Restor",
+        "email": "joshuarestor011307@gmail.com",
+        "address": "Purok 1",
+        "items": [
+            {
+                "productId": "strix-carbon-control",
+                "name": "STRIX Carbon Control",
+                "option": "Standard grip",
+                "quantity": 1,
+                "priceCents": 953600
+            }
+        ],
+        "subtotalCents": 953600,
+        "shippingCents": 0,
+        "totalCents": 953600,
+        "status": "New",
+        "currency": "PHP",
+        "createdAt": "2026-12-20T17:03:17+00:00"
+    },
+    {
+        "id": "SX-74D91C11",
+        "name": "PHP Price Test",
+        "email": "php@example.com",
+        "address": "Manila",
+        "items": [
+            {
+                "productId": "strix-paddle-cover",
+                "name": "STRIX Paddle Cover",
+                "option": "One size",
+                "quantity": 1,
+                "priceCents": 153600
+            }
+        ],
+        "subtotalCents": 153600,
+        "shippingCents": 38080,
+        "totalCents": 191680,
+        "status": "New",
+        "currency": "PHP",
+        "createdAt": "2026-12-20T15:02:23+00:00"
+    },
+    {
+        "id": "SX-9B919E5D",
+        "name": "Colorway Test",
+        "email": "colorways@example.com",
+        "address": "Manila",
+        "items": [
+            {
+                "productId": "strix-blue-edge",
+                "name": "STRIX Blue Edge",
+                "option": "Standard grip",
+                "quantity": 1,
+                "priceCents": 889600
+            },
+            {
+                "productId": "strix-gold-edge",
+                "name": "STRIX Gold Edge",
+                "option": "Standard grip",
+                "quantity": 1,
+                "priceCents": 889600
+            },
+            {
+                "productId": "strix-red-edge",
+                "name": "STRIX Red Edge",
+                "option": "Standard grip",
+                "quantity": 1,
+                "priceCents": 889600
+            }
+        ],
+        "subtotalCents": 2668800,
+        "shippingCents": 0,
+        "totalCents": 2668800,
+        "status": "New",
+        "createdAt": "2026-12-20T14:50:26+00:00",
+        "currency": "PHP"
+    },
+    {
+        "id": "SX-97E65870",
+        "name": "Asset Test",
+        "email": "asset@example.com",
+        "address": "Manila",
+        "items": [
+            {
+                "productId": "strix-blue-edge",
+                "name": "STRIX Blue Edge",
+                "option": "Standard grip",
+                "quantity": 1,
+                "priceCents": 889600
+            }
+        ],
+        "subtotalCents": 889600,
+        "shippingCents": 0,
+        "totalCents": 889600,
+        "status": "New",
+        "createdAt": "2026-12-20T14:46:14+00:00",
+        "currency": "PHP"
+    }
+]

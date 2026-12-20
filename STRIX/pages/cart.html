@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/Logo.svg">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Review your STRIX bag and check out.">
+  <title>Your bag — STRIX</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/storefront.css?v=6">
+  <link rel="stylesheet" href="../css/effects.css">
+</head>
+<body class="storefront">
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <a class="utility-mark" href="../index.html"></a>
+      <nav class="utility-links" aria-label="Utility navigation">
+        <a href="shop.html">Find a paddle</a>
+        <a href="../index.html#our-approach">Help</a>
+        <a href="admin/index.html" data-store-admin-link>Store admin</a>
+        <a href="account.html" data-account-link data-signed-out-href="account.html">Sign in</a>
+      </nav>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../index.html" aria-label="STRIX home">STRIX</a>
+      <nav class="main-nav desktop-nav" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="shop.html">Shop paddles</a>
+        <a href="../index.html#our-approach">Our approach</a>
+      </nav>
+      <details class="mobile-menu">
+        <summary>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+          <span>Menu</span>
+        </summary>
+        <nav class="main-nav mobile-nav" aria-label="Mobile navigation">
+          <a href="../index.html">Home</a>
+          <a href="shop.html">Shop paddles</a>
+          <a href="../index.html#our-approach">Our approach</a>
+        </nav>
+      </details>
+      <div class="header-actions">
+        <form class="header-search" action="shop.html" method="get" role="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <label class="visually-hidden" for="header-search-cart">Search products</label>
+          <input id="header-search-cart" name="q" type="search" placeholder="Search">
+        </form>
+        <a class="icon-link mobile-search" href="shop.html" aria-label="Search paddles">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        </a>
+        <a class="icon-link" href="user.html#favorites" aria-label="Your favorites" data-favorites-link>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 8.7c0 4.1-8.2 10.1-8.2 10.1S3.8 12.8 3.8 8.7a4.2 4.2 0 0 1 7.5-2.6l.7.9.7-.9a4.2 4.2 0 0 1 7.5 2.6Z"></path></svg>
+        </a>
+        <a class="icon-link cart-link" href="cart.html" aria-label="Bag" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+          <span class="cart-count" data-cart-count>0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  <div class="announcement">PICKLEBALL, REFINED <span aria-hidden="true">·</span> <a href="shop.html">Shop the STRIX lineup</a></div>
+
+  <main class="container">
+    <section class="page-intro"><p class="eyebrow">Almost game time</p><h1>Bag</h1><p>Your picks for the next point.</p></section>
+    <div id="cart-content"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-meta">
+          <a class="wordmark footer-brand" href="../index.html">STRIX</a>
+          <span class="footer-region"><span aria-hidden="true">◎</span> Philippines</span>
+        </div>
+        <div class="footer-directory">
+          <nav class="footer-column" aria-label="Resources"><h2>Resources</h2><a href="shop.html">All paddles</a><a href="shop.html?category=Accessories">Accessories</a><a href="shop.html">Find a paddle</a></nav>
+          <nav class="footer-column" aria-label="Help"><h2>Help</h2><a href="../index.html#our-approach">Our approach</a><a href="../index.html">Home</a></nav>
+          <nav class="footer-column" aria-label="Company"><h2>Company</h2><a href="../index.html">About STRIX</a><a href="admin/index.html">Store admin</a></nav>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year></span> STRIX. All rights reserved.</span>
+        <span>Made for the next point.</span>
+      </div>
+    </div>
+  </footer>
+  <div class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="../js/core/state.js"></script>
+  <script src="../js/ui/toast.js"></script>
+  <script src="../js/storefront/user-session.js?v=2"></script>
+  <script src="../js/storefront/cart.js?v=3"></script>
+</body>
+</html>
