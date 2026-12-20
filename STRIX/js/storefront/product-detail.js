@@ -12,9 +12,18 @@
     return;
   }
 
+  function productArtwork(item, imageField, alt) {
+    const imagePath = item[imageField] || item.image;
+    if (!imagePath) {
+      return `<div class="product-image-placeholder product-detail-placeholder" role="img" aria-label="Editorial paddle illustration for ${escape(item.name)}"><div class="product-image-placeholder__copy"><strong>STRIX</strong><span>${escape(item.category)} series</span></div></div>`;
+    }
+    const imageSource = imagePath.startsWith("data:image/") ? escape(imagePath) : `../${escape(imagePath)}`;
+    return `<img class="product-artwork product-detail-artwork" src="${imageSource}" alt="${escape(alt)}" width="1024" height="1024" decoding="async">`;
+  }
+
   document.title = `${product.name} — STRIX`;
   container.innerHTML = `<article class="product-layout">
-    <figure class="product-detail-image"><div class="product-image-placeholder product-detail-placeholder" role="img" aria-label="Editorial paddle illustration for ${escape(product.name)}"><div class="product-image-placeholder__copy"><strong>STRIX</strong><span>${escape(product.category)} series</span></div></div></figure>
+    <figure class="product-detail-image">${productArtwork(product, "detailImage", `${product.name} paddle`)}</figure>
     <div class="product-detail-copy">
       <p class="eyebrow">${escape(product.category)}</p>
       <h1>${escape(product.name)}</h1>
@@ -25,6 +34,7 @@
         <div><label class="field-label" for="product-option">Choose an option</label><select class="select-field" id="product-option" required>${product.options.map((option) => `<option value="${escape(option)}">${escape(option)}</option>`).join("")}</select></div>
         <div class="buy-row"><div><label class="field-label" for="product-quantity">Quantity</label><input class="field" id="product-quantity" type="number" min="1" max="${product.stock}" value="1" required></div><button class="button button--full" type="submit" ${product.stock < 1 ? "disabled" : ""}>Add to bag</button></div>
       </form>
+      ${window.StrixUser.favoriteButton(product, true)}
       <p class="text-muted" style="margin-top:1.5rem;font-size:.875rem">Demo checkout · No payment collected</p>
     </div>
   </article>`;
@@ -32,7 +42,7 @@
   const related = document.getElementById("related-products");
   if (related) {
     const others = store.getProducts().filter((item) => item.id !== product.id && item.stock > 0).slice(0, 4);
-    related.innerHTML = others.map((item) => `<article class="product-card"><a class="product-card__image" href="product.html?id=${encodeURIComponent(item.id)}" aria-label="View ${escape(item.name)}"><div class="product-image-placeholder" role="img" aria-label="Editorial paddle illustration for ${escape(item.name)}"><div class="product-image-placeholder__copy"><strong>STRIX</strong><span>${escape(item.category)} series</span></div></div></a><div class="product-card__info"><div><h3><a href="product.html?id=${encodeURIComponent(item.id)}">${escape(item.name)}</a></h3><p class="product-card__category">${escape(item.category)}</p></div><span class="product-card__price">${store.formatMoney(item.price)}</span></div></article>`).join("");
+    related.innerHTML = others.map((item) => window.StrixCatalog.productCard(item)).join("");
   }
 
   document.getElementById("product-buy-form").addEventListener("submit", (event) => {

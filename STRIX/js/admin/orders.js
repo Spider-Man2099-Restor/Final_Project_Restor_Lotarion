@@ -26,4 +26,7 @@
 
   store.initializeSharedUI();
   render();
+  window.addEventListener("storage", (event) => {
+    if (event.key === "strix.orders.v1") render();
+  });
 })();

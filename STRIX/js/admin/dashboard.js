@@ -22,4 +22,7 @@
   store.initializeSharedUI();
   if (!app.hidden) render();
   document.addEventListener("strix:admin-ready", render);
+  window.addEventListener("storage", (event) => {
+    if (event.key === "strix.orders.v1") render();
+  });
 })();
