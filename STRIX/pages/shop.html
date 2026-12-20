@@ -3,22 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/Logo.svg">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Explore STRIX pickleball paddles for power, control, and all-court play.">
   <title>Shop paddles — STRIX</title>
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/storefront.css">
+  <link rel="stylesheet" href="../css/storefront.css?v=5">
   <link rel="stylesheet" href="../css/effects.css">
 </head>
 <body class="storefront">
   <div class="utility-bar">
     <div class="container utility-inner">
-      <a class="utility-mark" href="../index.html">STRIX COURT</a>
+      <a class="utility-mark" href="../index.html"></a>
       <nav class="utility-links" aria-label="Utility navigation">
         <a href="shop.html">Find a paddle</a>
         <a href="../index.html#our-approach">Help</a>
-        <a href="admin/index.html">Store admin</a>
+        <a href="admin/index.html" data-store-admin-link>Store admin</a>
+        <a href="account.html" data-account-link data-signed-out-href="account.html">Sign in</a>
       </nav>
     </div>
   </div>
@@ -50,7 +52,7 @@
         <a class="icon-link mobile-search" href="shop.html" aria-label="Search paddles">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
         </a>
-        <a class="icon-link" href="shop.html" aria-label="Explore STRIX paddles">
+        <a class="icon-link" href="user.html#favorites" aria-label="Your favorites" data-favorites-link>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 8.7c0 4.1-8.2 10.1-8.2 10.1S3.8 12.8 3.8 8.7a4.2 4.2 0 0 1 7.5-2.6l.7.9.7-.9a4.2 4.2 0 0 1 7.5 2.6Z"></path></svg>
         </a>
         <a class="icon-link cart-link" href="cart.html" aria-label="Bag">
@@ -66,16 +68,20 @@
     <section class="page-intro"><p class="eyebrow">STRIX pickleball</p><h1>Find your paddle.</h1><p>Choose your feel. Then take it to the court.</p></section>
     <section aria-label="Product collection">
       <div class="shop-toolbar">
-        <div class="shop-filters" role="group" aria-label="Filter by category">
-          <button class="filter-chip" type="button" data-category="All" aria-pressed="true">All products</button>
-          <button class="filter-chip" type="button" data-category="Control" aria-pressed="false">Control</button>
-          <button class="filter-chip" type="button" data-category="Power" aria-pressed="false">Power</button>
-          <button class="filter-chip" type="button" data-category="All-Court" aria-pressed="false">All-court</button>
-          <button class="filter-chip" type="button" data-category="Accessories" aria-pressed="false">Accessories</button>
-        </div>
-        <div class="cluster">
-          <label class="visually-hidden" for="shop-search">Search products</label>
-          <input class="field search-field" id="shop-search" type="search" placeholder="Search paddles">
+        <div class="cluster" role="search" aria-label="Search and filter paddles">
+          <label class="search-control">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+            <span class="visually-hidden">Search products</span>
+            <input class="field search-field" id="shop-search" type="search" placeholder="Search paddles">
+          </label>
+          <label class="visually-hidden" for="shop-category">Filter by category</label>
+          <select class="select-field" id="shop-category">
+            <option value="All">All categories</option>
+            <option value="Control">Control</option>
+            <option value="Power">Power</option>
+            <option value="All-Court">All-court</option>
+            <option value="Accessories">Accessories</option>
+          </select>
           <label class="visually-hidden" for="shop-sort">Sort products</label>
           <select class="select-field" id="shop-sort"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A to Z</option></select>
         </div>
@@ -90,7 +96,7 @@
       <div class="footer-top">
         <div class="footer-meta">
           <a class="wordmark footer-brand" href="../index.html">STRIX</a>
-          <span class="footer-region"><span aria-hidden="true">◎</span> United States · English · USD $</span>
+          <span class="footer-region"><span aria-hidden="true">◎</span> Philippines</span>
         </div>
         <div class="footer-directory">
           <nav class="footer-column" aria-label="Resources"><h2>Resources</h2><a href="shop.html">All paddles</a><a href="shop.html?category=Control">Control</a><a href="shop.html?category=Power">Power</a><a href="shop.html?category=Accessories">Accessories</a></nav>
@@ -107,6 +113,7 @@
   <div class="toast-region" aria-live="polite" aria-atomic="true"></div>
   <script src="../js/core/state.js"></script>
   <script src="../js/ui/toast.js"></script>
-  <script src="../js/storefront/catalog.js"></script>
+  <script src="../js/storefront/user-session.js?v=2"></script>
+  <script src="../js/storefront/catalog.js?v=2"></script>
 </body>
 </html>

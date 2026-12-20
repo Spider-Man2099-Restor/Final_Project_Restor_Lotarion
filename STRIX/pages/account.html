@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/Logo.svg">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Sign in or create a STRIX account.">
+  <title>Sign in — STRIX</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/storefront.css?v=5">
+  <link rel="stylesheet" href="../css/effects.css">
+  <link rel="stylesheet" href="../css/account.css">
+</head>
+<body class="storefront account-page">
+  <div class="account-top">
+    <a class="wordmark" href="../index.html" aria-label="STRIX home">STRIX</a>
+    <a class="account-back-link" href="shop.html">Continue shopping</a>
+  </div>
+  <main class="account-shell">
+    <h1 id="account-title">Welcome back.</h1>
+    <p class="account-intro" id="account-intro">Sign in to your STRIX account.</p>
+
+    <div class="account-tabs" role="tablist" aria-label="Account options">
+      <button class="account-tab" id="signin-tab" type="button" role="tab" aria-selected="true" aria-controls="signin-panel" tabindex="0" data-account-tab="signin">Sign in</button>
+      <button class="account-tab" id="register-tab" type="button" role="tab" aria-selected="false" aria-controls="register-panel" tabindex="-1" data-account-tab="register">Create account</button>
+    </div>
+
+    <section id="signin-panel" role="tabpanel" aria-labelledby="signin-tab">
+      <form class="account-form" id="signin-form">
+        <label for="signin-email">
+          <span class="account-visually-hidden">Email address</span>
+          <input class="field" id="signin-email" name="email" type="email" autocomplete="email" placeholder="Email address*" required maxlength="120">
+        </label>
+        <label for="signin-password">
+          <span class="account-visually-hidden">Password</span>
+          <input class="field" id="signin-password" name="password" type="password" autocomplete="current-password" placeholder="Password*" required>
+        </label>
+        <button class="button button--full account-submit" type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <section id="register-panel" role="tabpanel" aria-labelledby="register-tab" hidden>
+      <form class="account-form" id="register-form">
+        <label for="register-email">
+          <span class="account-visually-hidden">Email address</span>
+          <input class="field" id="register-email" name="email" type="email" autocomplete="email" placeholder="Email address*" required maxlength="120">
+        </label>
+        <div class="account-name-fields">
+          <label for="register-first-name">
+            <span class="account-visually-hidden">First name</span>
+            <input class="field" id="register-first-name" name="firstName" autocomplete="given-name" placeholder="First name*" required maxlength="60">
+          </label>
+          <label for="register-last-name">
+            <span class="account-visually-hidden">Last name</span>
+            <input class="field" id="register-last-name" name="lastName" autocomplete="family-name" placeholder="Last name*" required maxlength="60">
+          </label>
+        </div>
+        <label for="register-password">
+          <span class="account-visually-hidden">Create password</span>
+          <input class="field" id="register-password" name="password" type="password" autocomplete="new-password" placeholder="Create password*" minlength="8" required>
+        </label>
+        <div class="account-consents">
+          <label class="account-checkbox">
+            <input name="emailUpdates" type="checkbox">
+            <span>Sign up for STRIX emails to get updates on products, offers and member benefits.</span>
+          </label>
+          <label class="account-checkbox">
+            <input name="termsAccepted" type="checkbox" required>
+            <span>I agree to the STRIX Privacy Policy and Terms and Conditions.</span>
+          </label>
+        </div>
+        <button class="button button--full account-submit" type="submit">Create account</button>
+      </form>
+    </section>
+
+    <p class="account-demo-note">Local demo account — saved in this browser only. Do not reuse a real password.</p>
+    <p class="account-message" id="account-message" role="status" aria-live="polite"></p>
+  </main>
+  <script src="../js/core/state.js"></script>
+  <script src="../js/ui/toast.js"></script>
+  <script src="../js/storefront/user-session.js?v=2"></script>
+  <script src="../js/storefront/account.js?v=2"></script>
+</body>
+</html>
