@@ -16,7 +16,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
-  background: var(--color-off-white);
+  background: var(--color-white);
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: var(--text-base);
@@ -86,7 +86,10 @@ h2,
 h3,
 h4 {
   line-height: 1.15;
-  letter-spacing: -0.035em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 h1 {
@@ -131,7 +134,7 @@ ol {
 }
 
 .section {
-  padding-block: var(--space-10);
+  padding-block: var(--space-12);
 }
 
 .stack {
@@ -149,6 +152,13 @@ ol {
 
 .text-muted {
   color: var(--color-text-muted);
+}
+
+.price,
+[class*="price"],
+[class*="total"],
+.summary-row span:last-child {
+  font-variant-numeric: tabular-nums;
 }
 
 .visually-hidden {
@@ -169,7 +179,7 @@ ol {
   }
 
   .section {
-    padding-block: var(--space-16);
+    padding-block: var(--space-20);
   }
 }
 

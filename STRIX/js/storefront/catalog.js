@@ -6,8 +6,8 @@
     const productPage = window.location.pathname.toLowerCase().includes("/pages/") ? "product.html" : "pages/product.html";
     return `<article class="product-card">
       <a class="product-card__image" href="${productPage}?id=${encodeURIComponent(product.id)}" aria-label="View ${escape(product.name)}">
-        <div class="product-image-placeholder" role="img" aria-label="Product image placeholder for ${escape(product.name)}">
-          <div class="product-image-placeholder__copy"><strong>STRIX</strong><span>Product image placeholder</span></div>
+        <div class="product-image-placeholder" role="img" aria-label="Editorial paddle illustration for ${escape(product.name)}">
+          <div class="product-image-placeholder__copy"><strong>STRIX</strong><span>${escape(product.category)} series</span></div>
         </div>
         ${product.badge ? `<span class="product-badge">${escape(product.badge)}</span>` : ""}
       </a>
@@ -30,8 +30,10 @@
     const count = document.getElementById("shop-result-count");
     const filters = Array.from(document.querySelectorAll("[data-category]"));
     const categories = filters.map((button) => button.dataset.category);
-    const requestedCategory = new URLSearchParams(window.location.search).get("category");
+    const params = new URLSearchParams(window.location.search);
+    const requestedCategory = params.get("category");
     let activeCategory = categories.includes(requestedCategory) ? requestedCategory : "All";
+    search.value = params.get("q") || "";
     filters.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.category === activeCategory)));
 
     function update() {

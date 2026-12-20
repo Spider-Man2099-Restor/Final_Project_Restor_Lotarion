@@ -3,27 +3,43 @@
   const escape = store.escapeHTML;
   const container = document.getElementById("cart-content");
   if (!container) return;
+  const favourites = `<section class="favourites-panel" aria-labelledby="favourites-heading">
+    <h2 id="favourites-heading">Favourites</h2>
+    <p>Find a paddle for your next session.</p>
+    <a href="shop.html">Explore the STRIX lineup</a>
+  </section>`;
 
   function render() {
     const products = store.getProducts();
     const lines = store.getCart().map((line) => ({ ...line, product: products.find((item) => item.id === line.productId) })).filter((line) => line.product);
     store.updateCartCount();
     if (!lines.length) {
-      container.innerHTML = `<div class="empty-state"><h2>Your bag is ready for a paddle.</h2><p>There’s nothing in it yet. Find your STRIX on the court.</p><a class="button" href="shop.html">Browse paddles</a></div>`;
+      container.innerHTML = `<div class="cart-layout">
+        <div class="cart-main">
+          <section class="empty-state"><h2>Your bag is ready for a paddle.</h2><p>There’s nothing in it yet. Find your STRIX on the court.</p><a class="button" href="shop.html">Browse paddles</a></section>
+          ${favourites}
+        </div>
+        <aside class="cart-sidebar">
+          <section class="summary-card"><h2>Summary</h2><div class="summary-row"><span>Subtotal</span><span>${store.formatMoney(0)}</span></div><div class="summary-row"><span>Estimated delivery &amp; handling</span><span>—</span></div><div class="summary-row summary-total"><span>Total</span><span>${store.formatMoney(0)}</span></div><button class="button button--full" type="button" disabled>Continue to checkout</button><a class="button button--outline button--full" href="shop.html">Continue shopping</a></section>
+        </aside>
+      </div>`;
       return;
     }
     const subtotal = lines.reduce((sum, line) => sum + line.product.price * line.quantity, 0);
     const shipping = subtotal >= 75 ? 0 : 5.95;
     container.innerHTML = `<div class="cart-layout">
-      <section class="cart-list" aria-label="Items in your bag">${lines.map((line) => `<article class="cart-item">
-        <div class="cart-product-placeholder" role="img" aria-label="Product image placeholder for ${escape(line.product.name)}"><span>STRIX</span></div>
-        <div><h3>${escape(line.product.name)}</h3><p>${escape(line.option)} · ${store.formatMoney(line.product.price)}</p>
-          <div class="cart-controls"><button class="quantity-button" type="button" data-action="decrease" data-id="${escape(line.productId)}" data-option="${escape(line.option)}" aria-label="Decrease quantity of ${escape(line.product.name)}">−</button><span aria-label="Quantity">${line.quantity}</span><button class="quantity-button" type="button" data-action="increase" data-id="${escape(line.productId)}" data-option="${escape(line.option)}" aria-label="Increase quantity of ${escape(line.product.name)}">+</button><button class="text-button" type="button" data-action="remove" data-id="${escape(line.productId)}" data-option="${escape(line.option)}">Remove</button></div>
-        </div><strong class="cart-item-total">${store.formatMoney(line.product.price * line.quantity)}</strong>
-      </article>`).join("")}</section>
-      <aside>
-        <section class="summary-card"><h2>Order summary</h2><div class="summary-row"><span>Subtotal</span><span>${store.formatMoney(subtotal)}</span></div><div class="summary-row"><span>Shipping</span><span>${shipping ? store.formatMoney(shipping) : "Free"}</span></div><div class="summary-row summary-total"><span>Total</span><span>${store.formatMoney(subtotal + shipping)}</span></div><p class="text-muted" style="margin-top:.8rem;font-size:.75rem">${subtotal >= 75 ? "You’ve unlocked free shipping." : `Add ${store.formatMoney(75 - subtotal)} for free shipping.`}</p></section>
-        <section class="checkout-card"><h2>Delivery details</h2>
+      <div class="cart-main">
+        <section class="cart-list" aria-label="Items in your bag">${lines.map((line) => `<article class="cart-item">
+          <div class="cart-product-placeholder" role="img" aria-label="Editorial paddle illustration for ${escape(line.product.name)}"><span>STRIX</span></div>
+          <div><h3>${escape(line.product.name)}</h3><p>${escape(line.option)} · ${store.formatMoney(line.product.price)}</p>
+            <div class="cart-controls"><button class="quantity-button" type="button" data-action="decrease" data-id="${escape(line.productId)}" data-option="${escape(line.option)}" aria-label="Decrease quantity of ${escape(line.product.name)}">−</button><span aria-label="Quantity">${line.quantity}</span><button class="quantity-button" type="button" data-action="increase" data-id="${escape(line.productId)}" data-option="${escape(line.option)}" aria-label="Increase quantity of ${escape(line.product.name)}">+</button><button class="text-button" type="button" data-action="remove" data-id="${escape(line.productId)}" data-option="${escape(line.option)}">Remove</button></div>
+          </div><strong class="cart-item-total">${store.formatMoney(line.product.price * line.quantity)}</strong>
+        </article>`).join("")}</section>
+        ${favourites}
+      </div>
+      <aside class="cart-sidebar">
+        <section class="summary-card"><h2>Summary</h2><div class="summary-row"><span>Subtotal</span><span>${store.formatMoney(subtotal)}</span></div><div class="summary-row"><span>Estimated delivery &amp; handling</span><span>${shipping ? store.formatMoney(shipping) : "Free"}</span></div><div class="summary-row summary-total"><span>Total</span><span>${store.formatMoney(subtotal + shipping)}</span></div><p class="text-muted" style="margin-top:.8rem;font-size:.75rem">${subtotal >= 75 ? "You’ve unlocked free delivery." : `Add ${store.formatMoney(75 - subtotal)} for free delivery.`}</p><a class="button button--full" href="#delivery-details">Continue to checkout</a><a class="button button--outline button--full" href="shop.html">Continue shopping</a></section>
+        <section class="checkout-card" id="delivery-details"><h2>Delivery details</h2>
           <form class="checkout-form" id="checkout-form">
             <label for="customer-name">Full name<input class="field" id="customer-name" name="name" autocomplete="name" required maxlength="80"></label>
             <label for="customer-email">Email address<input class="field" id="customer-email" name="email" type="email" autocomplete="email" required maxlength="120"></label>

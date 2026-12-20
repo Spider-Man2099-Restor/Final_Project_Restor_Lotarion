@@ -14,7 +14,7 @@
 
   document.title = `${product.name} — STRIX`;
   container.innerHTML = `<article class="product-layout">
-    <figure class="product-detail-image"><div class="product-image-placeholder product-detail-placeholder" role="img" aria-label="Product image placeholder for ${escape(product.name)}"><div class="product-image-placeholder__copy"><strong>STRIX</strong><span>Product image placeholder</span></div></div></figure>
+    <figure class="product-detail-image"><div class="product-image-placeholder product-detail-placeholder" role="img" aria-label="Editorial paddle illustration for ${escape(product.name)}"><div class="product-image-placeholder__copy"><strong>STRIX</strong><span>${escape(product.category)} series</span></div></div></figure>
     <div class="product-detail-copy">
       <p class="eyebrow">${escape(product.category)}</p>
       <h1>${escape(product.name)}</h1>
@@ -32,7 +32,7 @@
   const related = document.getElementById("related-products");
   if (related) {
     const others = store.getProducts().filter((item) => item.id !== product.id && item.stock > 0).slice(0, 4);
-    related.innerHTML = others.map((item) => `<article class="product-card"><a class="product-card__image" href="product.html?id=${encodeURIComponent(item.id)}" aria-label="View ${escape(item.name)}"><div class="product-image-placeholder" role="img" aria-label="Product image placeholder for ${escape(item.name)}"><div class="product-image-placeholder__copy"><strong>STRIX</strong><span>Product image placeholder</span></div></div></a><div class="product-card__info"><div><h3><a href="product.html?id=${encodeURIComponent(item.id)}">${escape(item.name)}</a></h3><p class="product-card__category">${escape(item.category)}</p></div><span class="product-card__price">${store.formatMoney(item.price)}</span></div></article>`).join("");
+    related.innerHTML = others.map((item) => `<article class="product-card"><a class="product-card__image" href="product.html?id=${encodeURIComponent(item.id)}" aria-label="View ${escape(item.name)}"><div class="product-image-placeholder" role="img" aria-label="Editorial paddle illustration for ${escape(item.name)}"><div class="product-image-placeholder__copy"><strong>STRIX</strong><span>${escape(item.category)} series</span></div></div></a><div class="product-card__info"><div><h3><a href="product.html?id=${encodeURIComponent(item.id)}">${escape(item.name)}</a></h3><p class="product-card__category">${escape(item.category)}</p></div><span class="product-card__price">${store.formatMoney(item.price)}</span></div></article>`).join("");
   }
 
   document.getElementById("product-buy-form").addEventListener("submit", (event) => {
