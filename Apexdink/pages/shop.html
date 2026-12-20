@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore STRIX pickleball paddles for power, control, and all-court play.">
+  <title>Shop paddles — STRIX</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/storefront.css">
+</head>
+<body>
+  <div class="announcement">PICKLEBALL, REFINED &nbsp;·&nbsp; FIND YOUR STRIX</div>
+  <header class="site-header"><div class="container header-inner">
+    <a class="wordmark" href="../index.html" aria-label="STRIX home">STRIX</a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="shop.html" aria-current="page">Shop paddles</a><a href="../index.html#our-approach">Our approach</a></nav>
+    <div class="header-actions"><a class="cart-link" href="cart.html">Bag <span class="cart-count" data-cart-count>0</span></a></div>
+  </div></header>
+  <main class="container">
+    <section class="page-intro"><p class="eyebrow">STRIX pickleball</p><h1>Find your paddle.</h1><p>Choose your feel. Then take it to the court.</p></section>
+    <section aria-label="Product collection">
+      <div class="shop-toolbar">
+        <div class="shop-filters" role="group" aria-label="Filter by category">
+          <button class="filter-chip" type="button" data-category="All" aria-pressed="true">All products</button>
+          <button class="filter-chip" type="button" data-category="Control" aria-pressed="false">Control</button>
+          <button class="filter-chip" type="button" data-category="Power" aria-pressed="false">Power</button>
+          <button class="filter-chip" type="button" data-category="All-Court" aria-pressed="false">All-court</button>
+          <button class="filter-chip" type="button" data-category="Accessories" aria-pressed="false">Accessories</button>
+        </div>
+        <div class="cluster">
+          <label class="visually-hidden" for="shop-search">Search products</label>
+          <input class="field search-field" id="shop-search" type="search" placeholder="Search paddles">
+          <label class="visually-hidden" for="shop-sort">Sort products</label>
+          <select class="select-field" id="shop-sort"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A to Z</option></select>
+        </div>
+      </div>
+      <p class="text-muted" id="shop-result-count" aria-live="polite"></p>
+      <div class="product-grid" id="shop-products" style="margin-top:1rem" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container">
+    <div class="footer-top">
+      <div class="footer-brand"><a class="wordmark" href="../index.html">STRIX</a><p>Pickleball paddles for the way you want to play. Find your feel. Own your point.</p></div>
+      <nav class="footer-column" aria-label="Shop links"><h2>Shop</h2><a href="shop.html">All paddles</a><a href="shop.html?category=Control">Control</a><a href="shop.html?category=Power">Power</a><a href="shop.html?category=Accessories">Accessories</a></nav>
+      <nav class="footer-column" aria-label="Explore links"><h2>Explore</h2><a href="../index.html#our-approach">Our approach</a><a href="cart.html">Your bag</a><a href="admin/index.html">Store admin</a></nav>
+    </div>
+    <div class="footer-bottom"><span>© <span data-year></span> STRIX. All rights reserved.</span><span>Made for the next point.</span></div>
+  </div></footer>
+  <div class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="../js/core/state.js"></script><script src="../js/ui/toast.js"></script><script src="../js/storefront/catalog.js"></script>
+</body>
+</html>

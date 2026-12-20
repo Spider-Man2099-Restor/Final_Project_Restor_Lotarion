@@ -68,7 +68,7 @@ a {
 }
 
 a:hover {
-  color: var(--color-red-dark);
+  color: var(--color-text-muted);
 }
 
 h1,
@@ -112,7 +112,7 @@ ol {
 }
 
 ::selection {
-  background: var(--color-red);
+  background: var(--color-accent);
   color: var(--color-white);
 }
 

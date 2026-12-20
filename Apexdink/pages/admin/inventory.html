@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory — STRIX admin</title>
+  <link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../css/base.css"><link rel="stylesheet" href="../../css/storefront.css"><link rel="stylesheet" href="../../css/admin.css">
+</head>
+<body class="admin-body">
+  <header class="admin-header"><div class="container header-inner">
+    <div class="admin-brand"><a class="wordmark" href="../../index.html">STRIX</a><span class="admin-label">Store admin</span></div>
+    <nav class="admin-nav" aria-label="Admin navigation"><a href="index.html">Overview</a><a href="inventory.html" aria-current="page">Inventory</a><a href="orders.html">Orders</a><button type="button" data-admin-logout>Sign out</button></nav>
+  </div></header>
+  <main>
+    <section class="login-wrap" id="admin-login"><div class="admin-login-card">
+      <p class="eyebrow">STRIX team</p><h1>Welcome back.</h1><p>Sign in to manage paddles and demo orders.</p>
+      <form class="admin-login-form" id="admin-login-form"><label for="admin-email">Email<input class="field" id="admin-email" type="email" autocomplete="username" required></label><label for="admin-password">Password<input class="field" id="admin-password" type="password" autocomplete="current-password" required></label><p class="admin-error" id="admin-error" role="alert"></p><button class="button button--full" type="submit">Sign in</button></form>
+      <p class="login-hint">Demo account: admin@strix.local &nbsp;·&nbsp; Password: strix23<br>This local-only demo sign-in is not for production use.</p>
+    </div></section>
+    <div id="admin-app" hidden><div class="container admin-main">
+      <div class="admin-title"><div><p class="eyebrow">Keep the shelves ready</p><h1>Inventory.</h1><p>Add products, update quantities, and keep the shop current.</p></div><a class="button button--outline" href="../shop.html">View storefront ↗</a></div>
+      <section class="admin-panel" style="margin-bottom:1.5rem"><div class="admin-panel__heading"><h2>Add a product</h2></div>
+        <form class="inventory-form" id="add-product-form">
+          <label>Product name<input class="field" name="name" required maxlength="60" placeholder="e.g. STRIX Rally"></label>
+          <label>Category<select class="select-field" name="category"><option>Control</option><option>Power</option><option>All-Court</option><option>Accessories</option></select></label>
+          <label>Price (USD)<input class="field" name="price" type="number" min="0.01" max="9999" step="0.01" required></label>
+          <label>Starting stock<input class="field" name="stock" type="number" min="0" max="9999" value="10" required></label>
+          <button class="button" type="submit">Add product</button>
+        </form>
+      </section>
+      <div id="inventory-content"></div>
+    </div></div>
+  </main>
+  <footer class="admin-footer">STRIX local demo storefront · <span data-year></span></footer>
+  <div class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="../../js/core/state.js"></script><script src="../../js/ui/toast.js"></script><script src="../../js/admin/auth.js"></script><script src="../../js/admin/inventory.js"></script>
+</body>
+</html>
